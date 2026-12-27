@@ -779,6 +779,20 @@ func listCodexAuths() ([]pluginapi.HostAuthFileEntry, error) {
 	return eligibleCodexAuths(response.Files), nil
 }
 
+func isCodexAPIKeyAuth(auth pluginapi.HostAuthFileEntry) bool {
+	if auth.RuntimeOnly || strings.EqualFold(strings.TrimSpace(auth.Source), "memory") {
+		return true
+	}
+	accountType := strings.ToLower(strings.TrimSpace(auth.AccountType))
+	if accountType == "api_key" || accountType == "apikey" {
+		return true
+	}
+	label := strings.ToLower(strings.TrimSpace(auth.Label))
+	name := strings.ToLower(strings.TrimSpace(auth.Name))
+	id := strings.ToLower(strings.TrimSpace(auth.ID))
+	return label == "codex-apikey" || strings.HasPrefix(name, "codex-apikey") || strings.HasPrefix(id, "codex:apikey:")
+}
+
 func eligibleCodexAuths(files []pluginapi.HostAuthFileEntry) []pluginapi.HostAuthFileEntry {
 	eligible := make([]pluginapi.HostAuthFileEntry, 0, len(files))
 	for _, auth := range files {
@@ -787,7 +801,7 @@ func eligibleCodexAuths(files []pluginapi.HostAuthFileEntry) []pluginapi.HostAut
 		if provider != "codex" && authType != "codex" {
 			continue
 		}
-		if auth.Disabled || strings.TrimSpace(auth.ID) == "" {
+		if auth.Disabled || strings.TrimSpace(auth.ID) == "" || isCodexAPIKeyAuth(auth) {
 			continue
 		}
 		eligible = append(eligible, auth)

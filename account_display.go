@@ -26,7 +26,7 @@ func loadAccountDisplayDetails() (map[string]accountDisplayDetail, error) {
 	}
 	details := make(map[string]accountDisplayDetail)
 	for _, auth := range response.Files {
-		if (strings.EqualFold(auth.Provider, "codex") || strings.EqualFold(auth.Type, "codex")) && strings.TrimSpace(auth.ID) != "" {
+		if (strings.EqualFold(auth.Provider, "codex") || strings.EqualFold(auth.Type, "codex")) && strings.TrimSpace(auth.ID) != "" && !isCodexAPIKeyAuth(auth) {
 			name := strings.TrimSpace(auth.Label)
 			if name == "" {
 				name = strings.TrimSpace(auth.Email)

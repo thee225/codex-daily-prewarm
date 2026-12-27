@@ -18,6 +18,9 @@ func TestEligibleCodexAuths(t *testing.T) {
 		{ID: "a", Type: "codex", Status: "ready", AccountType: "plus"},
 		{ID: "disabled", Provider: "codex", Disabled: true},
 		{ID: "unavailable", Provider: "codex", Unavailable: true},
+		{ID: "runtime-apikey", Provider: "codex", RuntimeOnly: true, Source: "memory", Label: "codex-apikey"},
+		{ID: "codex:apikey:f9275216d519", Provider: "codex", Name: "codex-apikey"},
+		{ID: "typed-apikey", Provider: "codex", AccountType: "api_key"},
 		{ID: "other", Provider: "gemini"},
 		{Provider: "codex"},
 	}
